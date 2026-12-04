@@ -1,0 +1,6 @@
+{
+  "name": "Grade My Teacher",
+  "description": "Browse Canadian schools, discover educators, and share constructive teacher ratings and reviews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

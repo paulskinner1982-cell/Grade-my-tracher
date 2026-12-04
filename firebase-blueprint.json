@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "School": {
+      "title": "School",
+      "description": "A Canadian educational institution (elementary, secondary, college, or university) submitted by the community.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Official school name" },
+        "city": { "type": "string", "description": "City or municipality in Canada" },
+        "province": { "type": "string", "description": "Two-letter Canadian province or territory code" },
+        "level": {
+          "type": "string",
+          "enum": ["Elementary", "Secondary", "College", "University"],
+          "description": "Institution level"
+        },
+        "language": {
+          "type": "string",
+          "enum": ["English", "French", "Bilingual"],
+          "description": "Primary language of instruction"
+        },
+        "board": { "type": "string", "description": "Optional school board or district name" },
+        "visibility": { "type": "string", "enum": ["public"], "description": "Directory visibility scope" },
+        "createdByUid": { "type": "string", "description": "UID of the creator" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["name", "city", "province", "level", "language", "visibility", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "An educator profile linked to a Canadian school.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "description": "Referenced school ID" },
+        "schoolName": { "type": "string", "description": "Denormalized school name" },
+        "province": { "type": "string", "description": "Two-letter Canadian province or territory code" },
+        "fullName": { "type": "string", "description": "Educator full name" },
+        "department": { "type": "string", "description": "Subject area or department" },
+        "courses": { "type": "string", "description": "Optional comma-separated course names or codes" },
+        "visibility": { "type": "string", "enum": ["public"], "description": "Directory visibility scope" },
+        "createdByUid": { "type": "string", "description": "UID of the creator" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["schoolId", "schoolName", "province", "fullName", "department", "visibility", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "A structured rating and constructive review for a Canadian teacher.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "description": "Referenced teacher document ID" },
+        "schoolId": { "type": "string", "description": "Referenced school ID" },
+        "authorUid": { "type": "string", "description": "UID of the review author" },
+        "authorName": { "type": "string", "description": "Display label for the reviewer" },
+        "courseCode": { "type": "string", "description": "Course or grade level taken" },
+        "overallScore": { "type": "integer", "description": "Overall rating 1-5" },
+        "clarityScore": { "type": "integer", "description": "Teaching clarity 1-5" },
+        "fairnessScore": { "type": "integer", "description": "Grading fairness 1-5" },
+        "helpfulnessScore": { "type": "integer", "description": "Availability and helpfulness 1-5" },
+        "engagementScore": { "type": "integer", "description": "Classroom engagement 1-5" },
+        "difficulty": { "type": "integer", "description": "Course difficulty 1-5" },
+        "wouldTakeAgain": { "type": "boolean", "description": "Whether student would take this teacher again" },
+        "comment": { "type": "string", "description": "Constructive written review" },
+        "tags": { "type": "array", "description": "Up to 5 descriptive attribute tags" },
+        "visibility": { "type": "string", "enum": ["public"], "description": "Directory visibility scope" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "teacherId", "schoolId", "authorUid", "authorName", "courseCode",
+        "overallScore", "clarityScore", "fairnessScore", "helpfulnessScore",
+        "engagementScore", "difficulty", "wouldTakeAgain", "comment",
+        "tags", "visibility", "createdAt", "updatedAt"
+      ]
+    },
+    "SavedTeacher": {
+      "title": "SavedTeacher",
+      "description": "A teacher bookmarked by a signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner user UID" },
+        "teacherId": { "type": "string", "description": "Bookmarked teacher ID" },
+        "schoolId": { "type": "string", "description": "Associated school ID" },
+        "teacherName": { "type": "string", "description": "Teacher display name" },
+        "schoolName": { "type": "string", "description": "School display name" },
+        "province": { "type": "string", "description": "Province code" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on save" }
+      },
+      "required": ["userId", "teacherId", "schoolId", "teacherName", "schoolName", "province", "createdAt"]
+    },
+    "ContentReport": {
+      "title": "ContentReport",
+      "description": "Moderation report submitted for objectionable or inaccurate content.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string", "description": "UID of the reporting user" },
+        "targetType": { "type": "string", "enum": ["review", "teacher", "school"], "description": "Reported entity type" },
+        "targetId": { "type": "string", "description": "ID of reported document" },
+        "reason": { "type": "string", "description": "Report reason category" },
+        "details": { "type": "string", "description": "Optional extra context" },
+        "status": { "type": "string", "enum": ["open"], "description": "Initial moderation status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on report" }
+      },
+      "required": ["reporterUid", "targetType", "targetId", "reason", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/schools/{schoolId}": {
+      "schema": { "$ref": "#/entities/School" },
+      "description": "Community-submitted Canadian schools visible to signed-in users."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Educators across Canadian schools visible to signed-in users."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Structured ratings and reviews of teachers."
+    },
+    "/users/{userId}/savedTeachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/SavedTeacher" },
+      "description": "Per-user bookmarked teachers."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ContentReport" },
+      "description": "User-submitted content moderation reports."
+    }
+  }
+}

@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Grade My Teacher</string>
+    <string name="tagline_canada">Across Canada • English &amp; French Schools</string>
+    <string name="sign_in_title">Grade My Teacher</string>
+    <string name="sign_in_subtitle">Explore Canadian schools in English and French, discover educators, and share constructive teacher reviews.</string>
+    <string name="sign_in_google_cta">Sign in with Google</string>
+    <string name="tab_schools">Schools</string>
+    <string name="tab_teachers">Teachers</string>
+    <string name="tab_saved">Saved</string>
+    <string name="search_schools_hint">Search Canadian schools, cities, boards...</string>
+    <string name="search_teachers_hint">Search teachers, subjects, courses...</string>
+    <string name="add_school_title">Add a Canadian School</string>
+    <string name="add_teacher_title">Add a Teacher</string>
+    <string name="write_review_title">Grade This Teacher</string>
+    <string name="share_teacher_label">Share Profile</string>
+    <string name="share_school_label">Share School</string>
+    <string name="report_content_label">Report</string>
+    <string name="sign_out_label">Sign out</string>
+</resources>
